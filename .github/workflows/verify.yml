@@ -1,0 +1,62 @@
+name: Verify CyberRisk
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-science:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cyberrisk_test
+          POSTGRES_USER: runner
+          POSTGRES_PASSWORD: runner_ci_only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U runner -d cyberrisk_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements*.txt
+            streamlit_app/requirements.txt
+      - run: python -m pip install -r backend/requirements-dev.txt -r streamlit_app/requirements.txt
+      - name: PostgreSQL migrations and readiness
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://runner:runner_ci_only@127.0.0.1:5432/cyberrisk_test
+          JWT_SECRET: ci_only_throwaway_secret_at_least_32_chars
+          SEED_ADMIN_EMAIL: admin@example.test
+          SEED_ADMIN_PASSWORD: temporary_ci_password_123
+        run: |
+          python -m scripts.deploy
+          python -m alembic check
+          python -c "from app.main import health; assert health()['status'] == 'ok'"
+      - name: API regressions and Streamlit component tests
+        working-directory: backend
+        run: python -m pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test
