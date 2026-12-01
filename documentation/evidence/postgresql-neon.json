@@ -1,0 +1,20 @@
+{
+  "plan": "free",
+  "postgresql": "18.7 (3190d2f)",
+  "tls": true,
+  "migration": "0002_audit_http",
+  "demo_assets": 3,
+  "public_cves": 3,
+  "public_epss": 3,
+  "demo_alerts": 3,
+  "source_scope": "three published KEV/EPSS rows",
+  "fastapi_production_profile_local_asgi": {
+    "health": 200,
+    "swagger": 200,
+    "cors_allowlist": true,
+    "secure_cookie": true,
+    "demo_login": 200,
+    "science_findings": 3,
+    "chat_audit": true
+  }
+}

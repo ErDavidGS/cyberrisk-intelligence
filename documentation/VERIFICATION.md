@@ -10,15 +10,17 @@
 | Chatbot escrito | Siete consultas reales sobre CVE, activos, alertas, tickets, riesgos y metodología contra PostgreSQL de QA. En cada respuesta se comprobó el canal `text` mediante correlación con la bitácora. |
 | Voz y Ollama | Edge nativo reconoce la API Web Speech y quedó preparado para la prueba con un micrófono físico. Se aprobaron pruebas con dobles. Ollama no respondió en localhost y se usó el asistente por reglas. |
 | Motor científico | El flujo de Edge descargó un CSV autorizado. Con los valores de una fila exportada, el simulador Streamlit produjo la misma puntuación que FastAPI. |
-| Dataset | Reconstrucción desde una carpeta limpia con el CISA del proyecto y el EPSS fechado descargado del origen. SHA-256 idéntico para el CSV analítico de 1 810 filas. |
+| Dataset | Desde una clonación pública sin credenciales, `python datasets/build_dataset.py --verify` descargó el EPSS fechado del origen y reprodujo el SHA-256 del CSV analítico de 1 810 filas. |
 | JMeter | Captura del reporte nativo en fondo claro al cargar `N25_R2.jtl`, 1 506 muestras y 0 % de errores. Las campañas originales permanecen disponibles. |
 | Arranque Windows | Se reinició la aplicación y se verificó HTTP 200 en los tres servicios. El hash de `backend/.env` no cambió. |
+| Neon Free | PostgreSQL 18.7 independiente, TLS negociado y migración `0002_audit_http`. Tres activos de demostración con CVE y EPSS públicos. FastAPI en modo producción pasó salud, Swagger, CORS, cookies seguras, login, consulta científica, chat y auditoría contra Neon en una prueba ASGI local. |
+| GitHub | Código, dataset y evidencias publicados y accesibles mediante clonación anónima. La sesión autorizada permite publicar el código. El permiso `workflow` pendiente impide ejecutar GitHub Actions. |
 
 Las capturas seleccionadas, el informe de interfaz y los agregados están en [Evidencias](evidence/README.md). La recuperación se documenta en la [guía Windows](INSTALL_WINDOWS.md#recuperar-una-cuenta-administrativa-existente).
 
 La copia inicial ejecutaba un backend y un frontend separados y tenía PostgreSQL 18.3 en la revisión `0001_initial`. La entrega agrega Streamlit, temas y localización, voz y escritura para el asistente, auditoría HTTP, datos reproducibles y preparación de hosting. El [estado académico](ACADEMIC.md) distingue la verificación local del acceso externo pendiente.
 
-## Pruebas ejecutadas
+## Resultados de la fase inicial
 
 | Verificación | Comando o evidencia | Resultado |
 |---|---|---|
@@ -58,4 +60,4 @@ Los JTL, logs, CSV, JSON e informes claros se guardaron localmente en `jmeter/ev
 
 ## Publicación
 
-La carpeta recibida carecía de historial Git. Se inicializó el repositorio local y, con autorización, se creó `ErDavidGS/cyberrisk-intelligence` en GitHub. La verificación pública de cada servicio queda registrada en [Despliegue](DEPLOYMENT.md). [Repositorio público](https://github.com/ErDavidGS/cyberrisk-intelligence)
+La carpeta recibida carecía de historial Git. Se creó `ErDavidGS/cyberrisk-intelligence` con autorización y se verificó el acceso público al contenido. El workflow queda en un commit local listo para enviar al completar el permiso OAuth. Los servicios web externos todavía carecen de URL verificada. [Despliegue](DEPLOYMENT.md) · [Repositorio público](https://github.com/ErDavidGS/cyberrisk-intelligence)

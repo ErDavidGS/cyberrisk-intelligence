@@ -20,3 +20,5 @@ python datasets/build_dataset.py --verify
 ```
 
 El comando lee la copia de CISA incluida y descarga el EPSS fechado si falta en `raw/`. Verifica los hashes de entrada y de salida contra el manifiesto. Para generar una captura nueva, usa `python datasets/build_dataset.py --kev-official-mirror --epss-date AAAA-MM-DD`. Este modo actualiza el manifiesto y los archivos de datos. Consulta el [diccionario de datos](DATA_DICTIONARY.md).
+
+La verificación se repitió desde una clonación pública sin credenciales. El CSV publicado y el reconstruido coincidieron con el SHA-256 `4e897133e5a121e2ae97abf57f44b852b5b55c22015843f4229a033329eb1f37`. [CSV publicado](https://github.com/ErDavidGS/cyberrisk-intelligence/blob/main/datasets/processed/kev_epss.csv)

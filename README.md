@@ -77,7 +77,7 @@ npm.cmd run test
 
 La [guía JMeter](jmeter/GUIA_JMETER.md) incluye las pruebas JDBC, diez módulos API, medición escalonada del Radar y apertura en modo claro. Los resultados reales de Windows se resumen en [Verificación](documentation/VERIFICATION.md). GitHub Actions ejecuta las comprobaciones de React, FastAPI, migraciones PostgreSQL y Streamlit cuando se publique el workflow.
 
-La [guía de despliegue](documentation/DEPLOYMENT.md) describe la configuración gratuita de Vercel, Render, Neon y Streamlit Community Cloud. El [repositorio autorizado de GitHub](https://github.com/ErDavidGS/cyberrisk-intelligence) centraliza esta entrega. El [asistente por reglas](documentation/API_CATALOG.md) funciona con PostgreSQL y RBAC. [n8n](n8n/README.md), [LangFlow](langflow/README.md) y LangChain con Ollama se configuran de forma opcional.
+El código, las evidencias y el dataset analítico están en el [repositorio público de GitHub](https://github.com/ErDavidGS/cyberrisk-intelligence). PostgreSQL remoto ya funciona por TLS en una instancia Neon Free independiente con tres activos de demostración. React, FastAPI y Streamlit siguen disponibles en Windows. La [guía de despliegue](documentation/DEPLOYMENT.md) registra el estado de los servicios externos y los permisos pendientes de CI. [Asistente por reglas](documentation/API_CATALOG.md) · [n8n](n8n/README.md) · [LangFlow](langflow/README.md)
 
 ## Estructura
 

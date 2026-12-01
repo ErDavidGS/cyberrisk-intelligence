@@ -1,18 +1,18 @@
 # Despliegue académico en planes gratuitos
 
-Estado al 1 de diciembre de 2026. Se autorizó la creación de un repositorio público nuevo y una instancia independiente de Neon Free. OAuth de GitHub quedó confirmado y se creó el repositorio. La CLI de Neon inició la autenticación para la instancia independiente. [Repositorio público](https://github.com/ErDavidGS/cyberrisk-intelligence)
+Estado al 1 de diciembre de 2026. El código, el dataset analítico y las evidencias sanitizadas se publicaron en GitHub. Neon Free ejecuta una base independiente, autenticada por TLS y migrada a `0002_audit_http`. El entorno Windows conserva PostgreSQL 18.3 y su configuración. [Repositorio público](https://github.com/ErDavidGS/cyberrisk-intelligence) · [Verificación Neon](evidence/postgresql-neon.json)
 
 | Servicio | Configuración preparada | Ingreso requerido |
 |---|---|---|
-| GitHub | Código, migraciones, workflows, dataset analítico y evidencias sanitizadas | Sesión de GitHub confirmada y repositorio público creado |
-| Neon Free | Instancia independiente con `sslmode=require` o `verify-full` | OAuth y un proyecto en la organización con plan Free |
+| GitHub | Código, migraciones, dataset analítico y evidencias sanitizadas publicados | El scope OAuth `workflow` sigue pendiente para publicar y ejecutar GitHub Actions |
+| Neon Free | Proyecto `cyberrisk-caso08-demo`, PostgreSQL 18.7, TLS y migraciones verificados | Activo. Contiene tres activos `[Demo]` con CVE y EPSS públicos, y una cuenta de demostración independiente |
 | Render Free | Blueprint `render.yaml`, FastAPI en `$PORT`, migraciones y `/health` | Acceso al repositorio y secretos iniciales |
 | Vercel Hobby | Raíz `frontend/`, build de Vite y proxy API del mismo origen | Acceso al repositorio y orígenes HTTPS |
 | Streamlit Community Cloud | Entrada `streamlit_app/app.py`, requisitos propios y secretos de ejemplo | Acceso al repositorio y URL de Render |
 
 Vercel Hobby está orientado a uso personal y no comercial. Render Free puede hibernar tras inactividad. Neon ofrece un plan de coste cero y Streamlit Community Cloud ofrece alojamiento gratuito. Confirma planes y cuota de la cuenta antes de crear servicios. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Render Free](https://render.com/docs/free) · [Neon Free](https://neon.com/pricing) · [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud)
 
-El proceso de FastAPI en Render necesita alcanzar PostgreSQL para usuarios, permisos, bitácora y datos operativos. La instancia dedicada de Neon permite esa conexión por TLS con credenciales independientes. El despliegue externo parte de una base nueva con un administrador inicial nuevo y utiliza únicamente datos públicos o de demostración. La copia de Windows conserva su configuración y continúa sirviendo en loopback. La verificación externa se hará con HTTPS desde una sesión ajena a la red local.
+El proceso de FastAPI en Render necesita alcanzar PostgreSQL para usuarios, permisos, bitácora y datos operativos. Neon permite esa conexión por TLS con credenciales independientes. Una prueba ASGI local de FastAPI en modo producción validó contra Neon la salud, CORS, cookies seguras, inicio de sesión, consulta científica, chat y bitácora. La verificación desde una computadora externa sigue pendiente del alojamiento de las aplicaciones.
 
 ## Configuración
 
