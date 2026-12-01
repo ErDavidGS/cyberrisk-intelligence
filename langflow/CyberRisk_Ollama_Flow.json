@@ -1,0 +1,213 @@
+{
+  "name": "CyberRisk Authorized Analyst (Ollama)",
+  "description": "Chat Input -> OllamaModel -> Chat Output. Configure version-specific component schemas in your LangFlow runtime.",
+  "id": "7ffb1abb-c3d3-40fc-a3d0-1283bfe1c7ee",
+  "last_tested_version": "UNVERIFIED",
+  "data": {
+    "nodes": [
+      {
+        "id": "ChatInput-cyberrisk01",
+        "type": "genericNode",
+        "position": {
+          "x": 100,
+          "y": 220
+        },
+        "data": {
+          "id": "ChatInput-cyberrisk01",
+          "type": "ChatInput",
+          "display_name": "ChatInput",
+          "description": "Chat question from authorized backend",
+          "node": {
+            "display_name": "ChatInput",
+            "description": "Chat question from authorized backend",
+            "base_classes": [
+              "Message"
+            ],
+            "template": {
+              "input_value": {
+                "value": "",
+                "display_name": "Text"
+              },
+              "sender": {
+                "value": "User"
+              },
+              "sender_name": {
+                "value": "User"
+              },
+              "should_store_message": {
+                "value": false
+              }
+            },
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "types": [
+                  "Message"
+                ]
+              }
+            ]
+          },
+          "showNode": true
+        }
+      },
+      {
+        "id": "OllamaModel-cyberrisk01",
+        "type": "genericNode",
+        "position": {
+          "x": 510,
+          "y": 200
+        },
+        "data": {
+          "id": "OllamaModel-cyberrisk01",
+          "type": "OllamaModel",
+          "display_name": "OllamaModel",
+          "description": "Local Ollama LLM, requires Ollama server",
+          "node": {
+            "display_name": "OllamaModel",
+            "description": "Local Ollama LLM, requires Ollama server",
+            "base_classes": [
+              "Message"
+            ],
+            "template": {
+              "input_value": {
+                "value": "",
+                "display_name": "Input"
+              },
+              "base_url": {
+                "value": "http://127.0.0.1:11434"
+              },
+              "model_name": {
+                "value": "llama3.2:3b"
+              },
+              "temperature": {
+                "value": 0.0
+              },
+              "system_message": {
+                "value": "You assist with defensive vulnerability analysis. Never invent CVE/KEV/EPSS data or testing outcomes; only analyze provided authorized context."
+              }
+            },
+            "outputs": [
+              {
+                "name": "text_output",
+                "display_name": "Response",
+                "method": "text_response",
+                "types": [
+                  "Message"
+                ]
+              }
+            ]
+          },
+          "showNode": true
+        }
+      },
+      {
+        "id": "ChatOutput-cyberrisk01",
+        "type": "genericNode",
+        "position": {
+          "x": 950,
+          "y": 220
+        },
+        "data": {
+          "id": "ChatOutput-cyberrisk01",
+          "type": "ChatOutput",
+          "display_name": "ChatOutput",
+          "description": "Return textual answer",
+          "node": {
+            "display_name": "ChatOutput",
+            "description": "Return textual answer",
+            "base_classes": [
+              "Message"
+            ],
+            "template": {
+              "input_value": {
+                "value": ""
+              },
+              "sender": {
+                "value": "Machine"
+              },
+              "sender_name": {
+                "value": "CyberRisk"
+              },
+              "should_store_message": {
+                "value": false
+              }
+            },
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "types": [
+                  "Message"
+                ]
+              }
+            ]
+          },
+          "showNode": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "eddf7458-925f-4434-a435-a6c94533a71f",
+        "source": "ChatInput-cyberrisk01",
+        "target": "OllamaModel-cyberrisk01",
+        "type": "default",
+        "sourceHandle": "{\"id\": \"ChatInput-cyberrisk01\", \"name\": \"message\"}",
+        "targetHandle": "{\"id\": \"OllamaModel-cyberrisk01\", \"fieldName\": \"input_value\"}",
+        "data": {
+          "sourceHandle": {
+            "id": "ChatInput-cyberrisk01",
+            "name": "message",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "id": "OllamaModel-cyberrisk01",
+            "fieldName": "input_value",
+            "inputTypes": [
+              "Message"
+            ]
+          }
+        }
+      },
+      {
+        "id": "da5e02f8-7543-40bb-b7f9-01dcfddd246a",
+        "source": "OllamaModel-cyberrisk01",
+        "target": "ChatOutput-cyberrisk01",
+        "type": "default",
+        "sourceHandle": "{\"id\": \"OllamaModel-cyberrisk01\", \"name\": \"text_output\"}",
+        "targetHandle": "{\"id\": \"ChatOutput-cyberrisk01\", \"fieldName\": \"input_value\"}",
+        "data": {
+          "sourceHandle": {
+            "id": "OllamaModel-cyberrisk01",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "id": "ChatOutput-cyberrisk01",
+            "fieldName": "input_value",
+            "inputTypes": [
+              "Message"
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.8
+    }
+  },
+  "tags": [
+    "cyberrisk",
+    "ollama",
+    "defensive-ai"
+  ]
+}

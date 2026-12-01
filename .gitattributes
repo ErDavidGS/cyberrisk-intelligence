@@ -1,0 +1,3 @@
+# Preserve the exact bytes recorded with SHA-256.
+datasets/raw/cisa-kev.json -text
+datasets/processed/*.csv -text

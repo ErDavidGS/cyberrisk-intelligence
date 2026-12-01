@@ -1,0 +1,143 @@
+{
+  "jdbc": {
+    "duracion_segundos": 20,
+    "repeticiones_requeridas": 1,
+    "N_confirmado": 5,
+    "primer_nivel_no_conforme": null,
+    "niveles": [
+      {
+        "N": 2,
+        "repeticiones": 1,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 122,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 11.0,
+        "p99_peor_ms": 7432.57,
+        "muestras_por_segundo": 6.15,
+        "pico_hilos_min": 2,
+        "faltantes": 0
+      },
+      {
+        "N": 5,
+        "repeticiones": 1,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 310,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 9.0,
+        "p99_peor_ms": 8881.64,
+        "muestras_por_segundo": 15.73,
+        "pico_hilos_min": 5,
+        "faltantes": 0
+      }
+    ],
+    "jtl_sha256": {
+      "N2_R1.jtl": "26d6a51ac8c2a166c337b6dfe4acf0fb2e15655b957676cad2ff472b948246e8",
+      "N5_R1.jtl": "665a09ab8ba11836ff508e105b95108149ad524a7ef7c5246a6aaf0d40bc490d"
+    }
+  },
+  "modulos": {
+    "duracion_segundos": 20,
+    "repeticiones_requeridas": 1,
+    "N_confirmado": 5,
+    "primer_nivel_no_conforme": null,
+    "niveles": [
+      {
+        "N": 2,
+        "repeticiones": 1,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 214,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 66.05,
+        "p99_peor_ms": 119.49,
+        "muestras_por_segundo": 11.02,
+        "pico_hilos_min": 2,
+        "faltantes": 0
+      },
+      {
+        "N": 5,
+        "repeticiones": 1,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 541,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 49.0,
+        "p99_peor_ms": 83.6,
+        "muestras_por_segundo": 27.44,
+        "pico_hilos_min": 5,
+        "faltantes": 0
+      }
+    ],
+    "jtl_sha256": {
+      "N2_R1.jtl": "0f8f03c3a31d97f03e6308ca61c718b907e1448ed6ddb5bad0750b21f785bddf",
+      "N5_R1.jtl": "1f9d2e4c57c3093a3d6b141e5d7be3badcb3b19ca73ee3edd0ab918df8971282"
+    }
+  },
+  "radar": {
+    "duracion_segundos": 20,
+    "repeticiones_requeridas": 3,
+    "N_confirmado": 25,
+    "primer_nivel_no_conforme": null,
+    "niveles": [
+      {
+        "N": 5,
+        "repeticiones": 3,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 1663,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 26.0,
+        "p99_peor_ms": 35.0,
+        "muestras_por_segundo": 28.08,
+        "pico_hilos_min": 5,
+        "faltantes": 0
+      },
+      {
+        "N": 10,
+        "repeticiones": 3,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 2901,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 226.75,
+        "p99_peor_ms": 357.0,
+        "muestras_por_segundo": 49.19,
+        "pico_hilos_min": 10,
+        "faltantes": 0
+      },
+      {
+        "N": 25,
+        "repeticiones": 3,
+        "completas": true,
+        "cero_errores_todas": true,
+        "muestras": 4608,
+        "errores": 0,
+        "errores_pct": 0.0,
+        "p95_peor_ms": 332.75,
+        "p99_peor_ms": 434.45,
+        "muestras_por_segundo": 77.15,
+        "pico_hilos_min": 25,
+        "faltantes": 0
+      }
+    ],
+    "jtl_sha256": {
+      "N10_R1.jtl": "2d179fb9111d7f911d033fd908a7f572132c9c30250d9568cf19f3fd587dfcef",
+      "N10_R2.jtl": "b23495c28d893449a9b2197c8754e906da8a15786548f0d33252d3655ab1e094",
+      "N10_R3.jtl": "0b4227729027870db101e71ab9d3482e944a8285105b465ba4d3c7f8ba11f517",
+      "N25_R1.jtl": "169bc50c640cdc6f9769dfe2b8667bc825488abdf55bb0aebd85c1031bbef68c",
+      "N25_R2.jtl": "84c2b44983f9c831339980c3c2a8b82204677f6a270262d6da1524aac793f9aa",
+      "N25_R3.jtl": "707a8bd6f0585922d067df80c3c923c889ba0b00010f37ce2f157008f4ad6b31",
+      "N5_R1.jtl": "3972a8270907008de9e12d9735ad73c998dbfee171c2ac185388a6a6e35f40e3",
+      "N5_R2.jtl": "34cfb5b9bd98a8feaf8ecf8dba455477cad0cf17d07313e10be79b2225de3eaf",
+      "N5_R3.jtl": "f92d26bcb1be8eee4bcb21713c54853b32478f8fad4e0516d9cae4913b433285"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.runtime/
+.vercel/
+*.tsbuildinfo
+backend/exports/
+*.bak
+documentation/CASO08_original.docx
+.venv/
+backend/.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+coverage/
+
+# JMeter herramientas y evidencias reales generadas localmente
+herramientas-jmeter/
+jmeter/evidencias/*_*/
+jmeter/evidencias/capturas/
+*.jtl
+*.log
+
+# Regenerable FIRST data with attribution and checksums recorded in the manifest.
+datasets/raw/epss-scores.csv.gz

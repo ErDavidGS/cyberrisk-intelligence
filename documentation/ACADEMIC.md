@@ -1,0 +1,13 @@
+# Matriz de los siete requisitos del docente
+
+| N.º | Requisito | Estado | Evidencia y URL | Limitación |
+|---|---|---|---|---|
+| 1 | Frontend React, backend Python con FastAPI y PostgreSQL. | CUMPLE Y VERIFICADO | React en `http://127.0.0.1:5173`, FastAPI en `http://127.0.0.1:8000/docs`, PostgreSQL 18.3 y revisión `0002_audit_http`. Flujo Edge en un esquema PostgreSQL aislado. | La cuenta administrativa original está activa. La contraseña configurada no coincide y su acceso interactivo requiere usar la vigente o ejecutar la recuperación autorizada. |
+| 2 | Fondo claro/oscuro. | CUMPLE Y VERIFICADO | 24 módulos en cada tema e idioma, preferencia persistente y login de 1366 × 768 sin desplazamiento vertical. Evidencia en React. | Cinco pantallas principales también se comprobaron a 390 × 844. |
+| 3 | Bilingüe: español/inglés. | CUMPLE Y VERIFICADO | Cambio de idioma en 24 módulos de React, asistente en ambos idiomas y simulador Streamlit. | Los datos de origen y los nombres técnicos conservan su idioma. Algunos controles nativos siguen la configuración regional de Edge y Windows. |
+| 4 | Chatbot por voz y escritura. | IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN FÍSICA | Siete preguntas escritas comprobadas en PostgreSQL de QA. Vitest y Edge cubren transcripción editable, envío, permisos, reproducción y detención. Edge nativo se abrió con el micrófono disponible para ensayar. | Falta confirmar reconocimiento y audio con el dispositivo físico. Ollama no respondió en localhost durante la comprobación. |
+| 5 | Bitácora de auditoría de uso del sistema. | CUMPLE Y VERIFICADO | Módulo de auditoría de React, verificación PostgreSQL y correlación de cada consulta escrita. | El registro de voz del ensayo físico se verificará cuando se realice el envío. |
+| 6 | Despliegue en hosting gratuito y publicación en GitHub del código y dataset utilizado. | PUBLICACIÓN EN CURSO, HOSTING PENDIENTE | [Repositorio público verificado](https://github.com/ErDavidGS/cyberrisk-intelligence), configuración de hosting y `datasets/processed/kev_epss.csv` reproducible. | La base Neon Free independiente está autorizada. Los proveedores de hosting requieren sus propias sesiones. |
+| 7 | Motor Python desplegado en Streamlit. | VERIFICADO EN LOCAL, PUBLICACIÓN PENDIENTE | `http://127.0.0.1:8501` y flujo aislado de Streamlit a FastAPI con filtro y CSV autorizado. Usa la misma función de cálculo y el dataset público. | Falta publicar y verificar la URL en Streamlit Community Cloud. |
+
+Los resultados de pruebas, las evidencias de Windows y el estado de publicación se detallan en [Verificación](VERIFICATION.md), [Evidencias](evidence/README.md) y [Despliegue](DEPLOYMENT.md).

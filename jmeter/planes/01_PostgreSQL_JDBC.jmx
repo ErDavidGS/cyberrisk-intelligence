@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="01 - PostgreSQL JDBC" enabled="true">
+      <stringProp name="TestPlan.comments">Carga directa de consultas SQL de solo lectura sobre PostgreSQL. Requiere driver pgJDBC y credenciales externas.</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variables" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"/>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Usuarios JDBC concurrentes" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">true</boolProp>
+          <stringProp name="LoopController.loops">-1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">${__P(threads,10)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${__P(ramp_sec,5)}</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+          <stringProp name="ThreadGroup.duration">${__P(duration_sec,45)}</stringProp>
+          <stringProp name="ThreadGroup.delay">0</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <JDBCDataSource guiclass="TestBeanGUI" testclass="JDBCDataSource" testname="Conexion JDBC real - PostgreSQL" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="dbUrl">${__P(jdbc_url,jdbc:postgresql://127.0.0.1:5432/cyberrisk)}</stringProp>
+          <stringProp name="driver">org.postgresql.Driver</stringProp>
+          <stringProp name="username">${__P(jdbc_user,cyberrisk)}</stringProp>
+          <stringProp name="password">${__P(jdbc_password,)}</stringProp>
+          <stringProp name="poolMax">${__P(jdbc_pool,20)}</stringProp>
+          <stringProp name="timeout">10000</stringProp>
+          <stringProp name="trimInterval">60000</stringProp>
+          <stringProp name="autocommit">true</stringProp>
+          <stringProp name="transactionIsolation">DEFAULT</stringProp>
+          <stringProp name="preinit">false</stringProp>
+          <stringProp name="connectionAge">5000</stringProp>
+          <stringProp name="keepAlive">true</stringProp>
+          <stringProp name="checkQuery">SELECT 1</stringProp>
+          <stringProp name="initQuery"/>
+          <stringProp name="connectionProperties"/>
+        </JDBCDataSource>
+        <hashTree/>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Pausa entre solicitudes" enabled="true">
+          <stringProp name="ConstantTimer.delay">${__P(think_ms,150)}</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="DB01 - Comprobar conexion" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT 1 AS conectado</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable"/>
+          <stringProp name="queryTimeout">30</stringProp>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="DB02 - Cantidad de activos" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT COUNT(*) AS total_activos FROM assets</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable"/>
+          <stringProp name="queryTimeout">30</stringProp>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="DB03 - Asociaciones CVE" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT COUNT(*) AS total_asociaciones FROM asset_vulnerabilities</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable"/>
+          <stringProp name="queryTimeout">30</stringProp>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="DB04 - Relacion activos + CVE" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT a.id, a.name, v.cve_id FROM asset_vulnerabilities av JOIN assets a ON av.asset_id=a.id JOIN vulnerabilities v ON av.vulnerability_id=v.id LIMIT 50</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable"/>
+          <stringProp name="queryTimeout">30</stringProp>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="DB05 - Alertas y tickets" enabled="true">
+          <stringProp name="dataSource">cyberrisk_pool</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT (SELECT COUNT(*) FROM alerts) AS alertas, (SELECT COUNT(*) FROM tickets) AS tickets</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable"/>
+          <stringProp name="queryTimeout">30</stringProp>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+    <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Resumen JMeter (cargar JTL real)" enabled="true">
+      <boolProp name="ResultCollector.error_logging">false</boolProp>
+      <objProp><name>saveConfig</name><value class="SampleSaveConfiguration"/></objProp>
+      <stringProp name="filename"/>
+    </ResultCollector>
+    <hashTree/>
+    <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Informe agregado (cargar JTL real)" enabled="true">
+      <boolProp name="ResultCollector.error_logging">false</boolProp>
+      <objProp><name>saveConfig</name><value class="SampleSaveConfiguration"/></objProp>
+      <stringProp name="filename"/>
+    </ResultCollector>
+    <hashTree/>
+  </hashTree>
+</jmeterTestPlan>

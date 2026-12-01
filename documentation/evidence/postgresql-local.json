@@ -1,0 +1,5 @@
+{
+  "postgresql": "18.3",
+  "migration": "0002_audit_http",
+  "audit_table_present": true
+}

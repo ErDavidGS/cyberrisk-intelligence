@@ -1,0 +1,39 @@
+{
+  "original_research_dataset": null,
+  "acquired_at_utc": "2026-12-01T15:48:38+00:00",
+  "kev": {
+    "source": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+    "official_endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "catalog_version": "2026.11.30",
+    "date_released": "2026-11-30T19:44:39.2733Z",
+    "records": 1810,
+    "license": "CC0-1.0",
+    "sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f"
+  },
+  "epss": {
+    "source": "https://epss.empiricalsecurity.com/epss_scores-2026-12-01.csv.gz",
+    "archive": "https://github.com/empiricalsec/epss_scores",
+    "score_date": "2026-12-01",
+    "model_version": "v2026.06.15",
+    "records": 416103,
+    "sha256": "e0fe81d3c0d3f94a4ab181170b7405a9c85a5446a81dd1f78dcebef63fbaff0a",
+    "attribution": "FIRST EPSS SIG / Empirical Security"
+  },
+  "join": {
+    "method": "CVE left join from KEV; missing scores are blank; no scoring without inventory",
+    "matched": 1810,
+    "missing": 0
+  },
+  "processed": [
+    {
+      "path": "processed/kev.csv",
+      "sha256": "e2bcd70f6ddc2777aea2f5ff8832bbd686569c5efcf1f4c03b2c9de6365e5b7d",
+      "rows": 1810
+    },
+    {
+      "path": "processed/kev_epss.csv",
+      "sha256": "4e897133e5a121e2ae97abf57f44b852b5b55c22015843f4229a033329eb1f37",
+      "rows": 1810
+    }
+  ]
+}
